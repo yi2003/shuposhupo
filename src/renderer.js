@@ -149,6 +149,9 @@ export class SceneRenderer {
       this.drawRefuelScene(ctx, state, physics);
     }
 
+    // Scene location badge (top-left)
+    this.drawLocationBadge(ctx, state);
+
     // Floating onomatopoeia / popups
     this.drawFloaters(ctx, state);
 
@@ -1273,12 +1276,13 @@ export class SceneRenderer {
     ctx.fillText('5', sx + 10, y50 + 3);
 
     // Floating side tag for 8-9 zone (naturally hidden by dark overlay unless illuminated!)
+    // Improved spacing to prevent crowding across all languages
     ctx.fillStyle = '#1E7A50';
     ctx.font = '800 9.5px "Hiragino Maru Gothic ProN", sans-serif';
     ctx.textAlign = 'right';
-    ctx.fillText(tC.zone89, wx + ww - 4, y80 - 2);
+    ctx.fillText(tC.zone89, wx + ww - 4, y80 + 2);
     ctx.fillStyle = '#C62828';
-    ctx.fillText(tC.fullRed, wx + ww - 4, y96 + 10);
+    ctx.fillText(tC.fullRed, wx + ww - 4, y96 + 12);
 
     ctx.restore();
   }
@@ -1368,6 +1372,34 @@ export class SceneRenderer {
       }
       ctx.restore();
     });
+  }
+
+  drawLocationBadge(ctx, state) {
+    const tC = this.i18n.t('canvas');
+    const locationText = tC.location;
+    
+    ctx.save();
+    ctx.font = '800 11px "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif';
+    const tw = ctx.measureText(locationText).width;
+    const px = 12;
+    const py = 12;
+    const pw = tw + 14;
+    const ph = 20;
+
+    // Subtle badge background
+    roundRect(ctx, px, py, pw, ph, 10);
+    ctx.fillStyle = 'rgba(255, 253, 249, 0.85)';
+    ctx.fill();
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    // Location text
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(locationText, px + 7, py + ph / 2 + 0.5);
+    ctx.restore();
   }
 
   drawFloaters(ctx, state) {

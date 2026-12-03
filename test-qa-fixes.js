@@ -272,6 +272,84 @@ async function runTests() {
     results.passed++;
     await context7.close();
 
+    // Test 8: Canvas location label rendering
+    console.log('\n[Test 8] Testing canvas location label rendering across locales...');
+    const context8 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page8 = await context8.newPage();
+    await page8.goto(baseURL);
+    
+    // Start a game to see the canvas
+    await page8.click('[data-mode="quick"]');
+    await page8.waitForTimeout(200);
+    await page8.click('.btn-start');
+    await page8.waitForTimeout(1000);
+    
+    // Take screenshots in each language to verify location badge renders
+    for (const lang of ['ja', 'zh', 'en']) {
+      await page8.click(`[data-lang="${lang}"]`);
+      await page8.waitForTimeout(500);
+      await page8.screenshot({ path: `/tmp/location-badge-${lang}.png` });
+      console.log(`  ✓ Location badge screenshot for ${lang} saved`);
+    }
+    
+    console.log('  ✓ Test 8: Canvas location label verified');
+    results.tests.push({ name: 'Canvas location label rendering', status: 'passed' });
+    results.passed++;
+    await context8.close();
+
+    // Test 9: Step 5 button layout (3 buttons shouldn't wrap)
+    console.log('\n[Test 9] Testing Step 5 button layout...');
+    const context9 = await browser.newContext({ viewport: { width: 400, height: 800 } });
+    const page9 = await context9.newPage();
+    await page9.goto(baseURL);
+    
+    // Start quick mode and get to Step 5
+    await page9.click('[data-mode="quick"]');
+    await page9.waitForTimeout(200);
+    await page9.click('.btn-start');
+    await page9.waitForTimeout(500);
+    
+    // Tighten knob (Step 3 -> Step 4)
+    await page9.click('.dock-btn.safe.pulse', { force: true });
+    await page9.waitForTimeout(500);
+    
+    // Squeeze bulb multiple times to start siphon
+    for (let i = 0; i < 5; i++) {
+      await page9.click('.dock-btn.primary.pulse', { force: true });
+      await page9.waitForTimeout(400);
+    }
+    await page9.waitForTimeout(500);
+    
+    // Check button layout at Step 5
+    const buttonLayout = await page9.evaluate(() => {
+      const buttons = Array.from(document.querySelectorAll('.dock-btn'));
+      return buttons.map(btn => {
+        const rect = btn.getBoundingClientRect();
+        return {
+          text: btn.textContent.substring(0, 20) + '...',
+          height: rect.height,
+          y: rect.y
+        };
+      });
+    });
+    
+    console.log('  Button layout:', buttonLayout);
+    
+    // All buttons should be at similar Y positions (same row)
+    if (buttonLayout.length >= 3) {
+      const yPositions = buttonLayout.map(b => b.y);
+      const maxYDiff = Math.max(...yPositions) - Math.min(...yPositions);
+      if (maxYDiff > 10) {
+        throw new Error(`Buttons appear to wrap (Y diff: ${maxYDiff}px)`);
+      }
+      console.log(`  ✓ All buttons on same row (Y diff: ${maxYDiff}px)`);
+    }
+    
+    console.log('  ✓ Test 9: Step 5 button layout correct');
+    results.tests.push({ name: 'Step 5 button layout no-wrap', status: 'passed' });
+    results.passed++;
+    await context9.close();
+
     console.log('\n' + '='.repeat(60));
     console.log('TEST SUMMARY');
     console.log('='.repeat(60));

@@ -1,0 +1,36 @@
+# Test files
+test-*.js
+test-*.mjs
+tests/
+*.test.js
+*.spec.js
+__tests__/
+
+# Development files
+package.json
+package-lock.json
+node_modules/
+
+# Documentation
+README.md
+*.md
+docs/
+
+# Git and version control
+.git/
+.gitignore
+.gitattributes
+
+# CI/CD and build configs (Vercel uses vercel.json)
+.github/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
