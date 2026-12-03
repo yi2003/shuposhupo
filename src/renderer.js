@@ -1237,7 +1237,9 @@ export class SceneRenderer {
       ctx.fillStyle = clampedPct >= 96 ? '#B52A1D' : clampedPct >= 80 && clampedPct <= 90 ? '#166541' : INK;
       ctx.font = '900 17px "Hiragino Maru Gothic ProN", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(pctText, wx + ww * 0.5, wy + wh * 0.58);
+      // Position label dynamically: when level is low, place it above the liquid; when high, inside the liquid
+      const labelY = clampedPct < 25 ? Math.max(wy + 28, surfBaseY - 24) : Math.min(wy + wh - 14, wy + wh * 0.58);
+      ctx.fillText(pctText, wx + ww * 0.5, labelY);
     }
 
     ctx.restore();

@@ -327,6 +327,8 @@ html, body {
   font-size: 12.5px;
   font-weight: 900;
   line-height: 1.2;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .mode-desc {
@@ -335,6 +337,8 @@ html, body {
   color: var(--ink-soft);
   margin-top: 2px;
   line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .mode-card.locked .mode-desc {
@@ -499,6 +503,8 @@ html, body {
   font-weight: 900;
   line-height: 1.25;
   color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 /* Stage Canvas Wrap */
@@ -615,6 +621,9 @@ html, body {
   box-shadow: 0 3px 0 var(--ink);
   transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.12s ease;
   touch-action: manipulation;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-align: center;
 }
 
 .dock-btn:active:not(:disabled) {
