@@ -299,7 +299,14 @@ class ShupoGame {
 
     if (this.save.bestTime !== null) {
       this.dom.bestRecordLine.classList.remove('hidden');
-      this.dom.bestRecordLine.textContent = `🏆 ${this.i18n.t('bestRecordPrefix')}: ${this.save.bestTime.toFixed(1)}${this.i18n.t('unitSec')} (${this.save.clears} clears)`;
+      const lang = this.i18n.getLang();
+      let clearsText = '';
+      if (lang === 'en') {
+        clearsText = this.save.clears === 1 ? this.i18n.t('unitClears') : this.i18n.t('unitClearsPlural');
+      } else {
+        clearsText = this.i18n.t('unitClears');
+      }
+      this.dom.bestRecordLine.textContent = `🏆 ${this.i18n.t('bestRecordPrefix')}: ${this.save.bestTime.toFixed(1)}${this.i18n.t('unitSec')} (${this.save.clears} ${clearsText})`;
     } else {
       this.dom.bestRecordLine.classList.add('hidden');
     }
@@ -845,6 +852,15 @@ class ShupoGame {
         cls: '',
         onClick: () => this.actionSqueezeBulb(),
       });
+      // Add discoverable "pull hose while flowing" button to teach the hazard
+      if (this.physics.siphonActive) {
+        btns.push({
+          label: d.pullHoseWhileFlow,
+          sub: d.pullHoseFlowWarn,
+          cls: 'amber',
+          onClick: () => this.actionYankHoseWhileFlowing(),
+        });
+      }
     } else if (s.step === 6) {
       if (!s.step6HosePulled) {
         const isDraining = this.physics.draining;
@@ -902,12 +918,16 @@ class ShupoGame {
     this.stopRun();
     const level = Math.min(100, Math.round(this.physics.tankLevel));
     const timeStr = this.state.elapsed.toFixed(1);
-    const drips = this.state.drips;
+    let drips = this.state.drips;
 
     let resKey = 'perfectS';
     let success = true;
 
     if (reason === 'overflow') {
+      // Track overflow as drips (at least 8 drips for a full overflow)
+      const overflowAmount = Math.max(8, Math.round((this.physics.tankLevel - 100) * 2));
+      drips += overflowAmount;
+      this.state.drips = drips;
       resKey = 'overflowFail';
       success = false;
     } else if (reason === 'spill') {
@@ -921,6 +941,9 @@ class ShupoGame {
       resKey = 'closeA';
     } else if (drips > 0 && level >= 78) {
       resKey = 'drippedB';
+    } else if (drips > 0 && level < 78) {
+      // Spilled AND underfilled
+      resKey = 'drippedUnderC';
     } else {
       resKey = 'underB';
     }

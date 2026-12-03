@@ -21,6 +21,7 @@ export const DICT = {
     bestRecordPrefix: 'ベスト記録',
     unitSec: '秒',
     unitDrip: '滴',
+    unitClears: '回クリア',
     targetZoneLabel: '目標 8〜9分目',
     overflowLabel: '溢れ',
     statLevel: '停止液位',
@@ -63,10 +64,16 @@ export const DICT = {
       },
     },
 
+    // Document title
+    docTitle: 'シュポシュポ給油トイ — 灯油手動ポンプ練習ゲーム',
+
     // Canvas labels
     canvas: {
       heater: '石油ファンヒーター',
       cooled: '消火・冷却済',
+      location: '玄関',
+      soundEffect: 'シュポッ!',
+      targetRange: '8〜9分',
       tray: 'トレイ',
       cap: 'キャップ',
       pullTank: 'タップして取り出す',
@@ -98,7 +105,7 @@ export const DICT = {
       unscrewCap: 'キャップを外してトレイへ',
       liftPoly: '18Lポリタンクを台へ載せる',
       insertRigid: '硬い管を大桶へ挿す',
-      insertHose: '軟管を油箱へ挿す',
+      insertHose: 'ホースをタンクへ挿す',
       tightenKnob: '空気抜きつまみを締める',
       tightenKnobSub: '時計回り ↻',
       loosenKnob: '空気抜きつまみを緩める！',
@@ -107,6 +114,8 @@ export const DICT = {
       squeezeBulbSub: '3〜5回でサイフォン開始',
       squeezingSub: '流入中…上のつまみで止流',
       pullHose: 'ホースを抜く',
+      pullHoseWhileFlow: 'ホースを抜く（危険）',
+      pullHoseFlowWarn: '流入中は抜けない！',
       pullHoseWait: '余油が抜けるまで待機…',
       pullHoseDanger: '今抜くと垂れる！',
       wipeRim: 'ティッシュで残滴を拭く',
@@ -160,6 +169,11 @@ export const DICT = {
         title: '安全第一の控えめ給油',
         sub: 'こぼれゼロで安全！次は8〜9分目の緑ゾーンまで挑戦しよう。',
       },
+      drippedUnderC: {
+        rank: 'C',
+        title: 'こぼれた上に少なめ',
+        sub: '滴がこぼれて液位も低め。余油が落ちきるまで待ち、もう少し給油しよう。',
+      },
       overflowFail: {
         rank: '×',
         title: 'あふれてしまった！',
@@ -197,6 +211,7 @@ export const DICT = {
     bestRecordPrefix: '最佳记录',
     unitSec: '秒',
     unitDrip: '滴',
+    unitClears: '次通关',
     targetZoneLabel: '目标 8〜9分满',
     overflowLabel: '溢出',
     statLevel: '停流液位',
@@ -236,9 +251,15 @@ export const DICT = {
         capTighten: '顺时针拧紧油箱盖，直到听见「咔哒」声',
       },
     },
+    // Document title
+    docTitle: '手动虹吸加油トイ — 煤油手泵练习游戏',
+
     canvas: {
       heater: '煤油取暖器',
       cooled: '已熄火冷却',
+      location: '玄关',
+      soundEffect: '嘬嘬!',
+      targetRange: '8〜9分满',
       tray: '托盘',
       cap: '油箱盖',
       pullTank: '点击取出油箱',
@@ -277,6 +298,8 @@ export const DICT = {
       squeezeBulbSub: '连捏 3〜5 次起流',
       squeezingSub: '重力自流中…准备松阀止流',
       pullHose: '拔出软管',
+      pullHoseWhileFlow: '拔出软管（危险）',
+      pullHoseFlowWarn: '流动中不可拔！',
       pullHoseWait: '等待余油排净…',
       pullHoseDanger: '现在拔会滴油！',
       wipeRim: '用纸巾擦净箱口',
@@ -326,6 +349,11 @@ export const DICT = {
         title: '安全第一・保守加油',
         sub: '零滴漏很稳健，下次大胆冲进 8〜9 分满绿区吧！',
       },
+      drippedUnderC: {
+        rank: 'C',
+        title: '滴漏且未加满',
+        sub: '有滴漏且液位偏低。等管内余油排净，下次加到 8〜9 分满。',
+      },
       overflowFail: {
         rank: '×',
         title: '加满溢出来了！',
@@ -363,6 +391,8 @@ export const DICT = {
     bestRecordPrefix: 'Best',
     unitSec: 's',
     unitDrip: ' drops',
+    unitClears: 'clear',
+    unitClearsPlural: 'clears',
     targetZoneLabel: 'Target 80–90%',
     overflowLabel: 'Overflow',
     statLevel: 'Final Level',
@@ -402,9 +432,15 @@ export const DICT = {
         capTighten: 'Twist the cap tight until you hear a crisp CLICK',
       },
     },
+    // Document title
+    docTitle: 'Shupo-Shupo Refuel Toy — Kerosene Siphon Practice Game',
+
     canvas: {
       heater: 'Kerosene Heater',
       cooled: 'Off & Cooled',
+      location: 'Genkan',
+      soundEffect: 'Shupo!',
+      targetRange: '80–90%',
       tray: 'Tray',
       cap: 'Cap',
       pullTank: 'Tap to pull tank',
@@ -443,6 +479,8 @@ export const DICT = {
       squeezeBulbSub: '3–5 pumps to start flow',
       squeezingSub: 'Flowing… Loosen knob to stop',
       pullHose: 'Pull Out Hose',
+      pullHoseWhileFlow: 'Pull Hose (Danger!)',
+      pullHoseFlowWarn: 'Can\'t pull while flowing!',
       pullHoseWait: 'Wait for hose to drain…',
       pullHoseDanger: 'Still draining — will drip!',
       wipeRim: 'Wipe Rim with Tissue',
@@ -492,6 +530,11 @@ export const DICT = {
         title: 'Safe & Cautious Fill',
         sub: 'Zero drips! Aim higher into the green 80–90% zone next run.',
       },
+      drippedUnderC: {
+        rank: 'C',
+        title: 'Spilled & Underfilled',
+        sub: 'Dripped oil and stopped too early. Wait for hose to drain, fill to 80–90% next time.',
+      },
       overflowFail: {
         rank: '×',
         title: 'Overflowed!',
@@ -520,6 +563,7 @@ export function createI18n(defaultLang = 'ja') {
     if (!DICT[lang]) return;
     current = lang;
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.title = t('docTitle');
     applyDom();
     listeners.forEach((fn) => fn(current));
   }
@@ -540,6 +584,11 @@ export function createI18n(defaultLang = 'ja') {
       const val = t(key);
       if (typeof val === 'string') el.textContent = val;
     });
+    // Update SVG hero illustration text
+    const heroSound = document.getElementById('hero-sound-effect');
+    const heroRange = document.getElementById('hero-target-range');
+    if (heroSound) heroSound.textContent = t('canvas.soundEffect');
+    if (heroRange) heroRange.textContent = t('canvas.targetRange');
   }
 
   function onChange(fn) {
