@@ -621,12 +621,10 @@ html, body {
   box-shadow: 0 3px 0 var(--ink);
   transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.12s ease;
   touch-action: manipulation;
+  white-space: normal;
   word-break: keep-all;
   overflow-wrap: break-word;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 @media (min-width: 400px) {
@@ -670,6 +668,13 @@ html, body {
   opacity: 0.48;
   cursor: not-allowed;
   box-shadow: none;
+}
+
+.dock-btn > span {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  max-width: 100%;
 }
 
 .dock-btn-sub {

@@ -552,7 +552,13 @@ export const DICT = {
 };
 
 export function createI18n(defaultLang = 'ja') {
-  let current = defaultLang;
+  // Load saved language preference from localStorage, fallback to default 'ja'
+  let savedLang = null;
+  try {
+    savedLang = localStorage.getItem('shuposhupo_lang');
+  } catch (_) {}
+  
+  let current = (savedLang && DICT[savedLang]) ? savedLang : defaultLang;
   const listeners = new Set();
 
   function getLang() {
@@ -562,6 +568,12 @@ export function createI18n(defaultLang = 'ja') {
   function setLang(lang) {
     if (!DICT[lang]) return;
     current = lang;
+    
+    // Save language preference to localStorage
+    try {
+      localStorage.setItem('shuposhupo_lang', lang);
+    } catch (_) {}
+    
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.title = t('docTitle');
     applyDom();

@@ -88,9 +88,18 @@ class ShupoGame {
     this.state = this.createInitialState('standard');
 
     this.bindEvents();
+    this.syncLanguageButtons();
     this.i18n.applyDom();
     this.refreshModeCards();
     this.showScreen('title');
+  }
+
+  syncLanguageButtons() {
+    const currentLang = this.i18n.getLang();
+    this.dom.langBtns.forEach((btn) => {
+      const lang = btn.getAttribute('data-lang');
+      btn.classList.toggle('active', lang === currentLang);
+    });
   }
 
   createInitialState(mode) {
@@ -136,8 +145,8 @@ class ShupoGame {
     this.dom.langBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const lang = btn.getAttribute('data-lang');
-        this.dom.langBtns.forEach((b) => b.classList.toggle('active', b === btn));
         this.i18n.setLang(lang);
+        this.syncLanguageButtons();
         this.refreshModeCards();
         if (this.activeScreen === 'game') {
           this.syncStepUI();
