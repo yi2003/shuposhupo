@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node test-gameplay.js && node test-qa-fixes.js"
+    "test": "node test-gameplay.js && node test-qa-fixes.js && node test-default-lang-and-step5-buttons.js"
   },
   "repository": {
     "type": "git",
